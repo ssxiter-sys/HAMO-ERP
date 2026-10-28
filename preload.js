@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('erp',{state:()=>ipcRenderer.invoke('erp:state'),setup:data=>ipcRenderer.invoke('erp:setup',data),login:data=>ipcRenderer.invoke('erp:login',data),logout:()=>ipcRenderer.invoke('erp:logout'),api:(action,data)=>ipcRenderer.invoke('erp:api',{action,data}),backup:()=>ipcRenderer.invoke('erp:backup'),backupStatus:()=>ipcRenderer.invoke('erp:backupStatus'),autoBackup:()=>ipcRenderer.invoke('erp:autoBackup')});
