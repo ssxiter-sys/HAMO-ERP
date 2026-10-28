@@ -14,4 +14,4 @@ try{
  const shift=DB.api(a,'shift',{operation:'close',closing_cash:136});assert.equal(shift.difference,0);
  assert.throws(()=>DB.api(a,'saleReturn',{invoice_id:inv.id,items:[{invoice_item_id:line.id,qty:1}],refund:20}));
  console.log('PASS: partial return, stock, over-return protection, net profit, cash shift, closed-shift refund protection');
-}finally{fs.rmSync(dir,{recursive:true,force:true});}
+}finally{DB.close();fs.rmSync(dir,{recursive:true,force:true});}

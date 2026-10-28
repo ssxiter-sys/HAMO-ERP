@@ -231,5 +231,6 @@ function api(user,action,data={}){
 }
 function firstRun(){return one('SELECT count(*) n FROM users').n===0;}
 function checkpoint(){db.exec('PRAGMA wal_checkpoint(TRUNCATE)');}
+function close(){if(db){db.close();db=undefined;}}
 function backup(dest){if(fs.existsSync(dest))throw Error('ملف النسخة الاحتياطية موجود بالفعل');const escaped=String(dest).replace(/'/g,"''");try{db.exec("VACUUM INTO '"+escaped+"'");const copy=new DatabaseSync(dest);try{const check=copy.prepare('PRAGMA integrity_check').get();if(check.integrity_check!=='ok')throw Error('فشل فحص سلامة النسخة الاحتياطية');}finally{copy.close();}}catch(e){try{fs.unlinkSync(dest)}catch{}throw e;}}
-module.exports={init,setup,login,api,firstRun,checkpoint,backup};
+module.exports={init,setup,login,api,firstRun,checkpoint,backup,close};
